@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>runrun_nari</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D1117;
+    --mint: #00E5A0;
+    --lime: #AAFF00;
+    --white: #F0F4F8;
+    --gray: #8892A0;
+    --card: #131920;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Noto Sans KR', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* 배경 효과 */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,229,160,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(170,255,0,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    z-index: 1;
+  }
+
+  /* 프로필 섹션 */
+  .profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 36px;
+  }
+
+  .avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--mint), var(--lime));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .avatar::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--mint), var(--lime));
+    z-index: -1;
+    opacity: 0.4;
+    filter: blur(6px);
+  }
+
+  .avatar-inner {
+    width: 74px; height: 74px;
+    border-radius: 50%;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .avatar-emoji {
+    font-size: 32px;
+  }
+
+  .name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--white);
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+  }
+
+  .name span { color: var(--mint); }
+
+  .tagline {
+    font-size: 12px;
+    color: var(--gray);
+    letter-spacing: 1.5px;
+    font-weight: 300;
+    text-align: center;
+    line-height: 1.8;
+    margin-bottom: 12px;
+  }
+
+  .badge-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .badge {
+    background: rgba(0,229,160,0.08);
+    border: 1px solid rgba(0,229,160,0.2);
+    color: var(--mint);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  /* 링크 버튼들 */
+  .links {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+
+  .link-btn {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    border-radius: 14px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid transparent;
+  }
+
+  .link-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    border-radius: 14px;
+  }
+
+  .link-btn:hover::before { opacity: 1; }
+  .link-btn:hover { transform: translateY(-2px); }
+  .link-btn:active { transform: translateY(0); }
+
+  /* 블로그 */
+  .btn-blog {
+    background: #131920;
+    border-color: rgba(0,229,160,0.15);
+  }
+  .btn-blog::before {
+    background: rgba(0,229,160,0.06);
+  }
+  .btn-blog:hover { border-color: rgba(0,229,160,0.4); }
+
+  /* 유튜브 */
+  .btn-youtube {
+    background: #131920;
+    border-color: rgba(255,80,80,0.15);
+  }
+  .btn-youtube::before {
+    background: rgba(255,80,80,0.05);
+  }
+  .btn-youtube:hover { border-color: rgba(255,80,80,0.4); }
+
+  /* 인스타 */
+  .btn-insta {
+    background: #131920;
+    border-color: rgba(170,255,0,0.15);
+  }
+  .btn-insta::before {
+    background: rgba(170,255,0,0.05);
+  }
+  .btn-insta:hover { border-color: rgba(170,255,0,0.4); }
+
+  .btn-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-blog .btn-icon { background: rgba(0,229,160,0.1); }
+  .btn-youtube .btn-icon { background: rgba(255,80,80,0.1); }
+  .btn-insta .btn-icon { background: rgba(170,255,0,0.08); }
+
+  .btn-text {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 3px;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-sub {
+    font-size: 11px;
+    color: var(--gray);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-arrow {
+    font-size: 16px;
+    color: var(--gray);
+    position: relative;
+    z-index: 1;
+    transition: transform 0.25s ease, color 0.25s ease;
+  }
+
+  .link-btn:hover .btn-arrow {
+    transform: translateX(4px);
+    color: var(--mint);
+  }
+
+  .btn-youtube:hover .btn-arrow { color: #ff5050; }
+  .btn-insta:hover .btn-arrow { color: var(--lime); }
+
+  /* 구분선 */
+  .divider {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .divider-text {
+    font-size: 10px;
+    color: var(--gray);
+    letter-spacing: 2px;
+    font-weight: 300;
+  }
+
+  /* 하단 */
+  .footer {
+    text-align: center;
+  }
+
+  .footer-text {
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 1.5px;
+    line-height: 1.9;
+    font-weight: 300;
+  }
+
+  .footer-text span {
+    color: rgba(0,229,160,0.4);
+  }
+
+  /* 모바일 최적화 */
+  @media (max-width: 480px) {
+    body { padding: 40px 20px; }
+    .name { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 프로필 -->
+  <div class="profile">
+    <div class="avatar">
+      <div class="avatar-inner">
+        <span class="avatar-emoji">🏁</span>
+      </div>
+    </div>
+    <div class="name">runrun_<span>nari</span></div>
+    <div class="tagline">
+      직장인 하이록스 완주 코치<br>
+      운동역학 석사 · Nike · ELDOA 1·2·3
+    </div>
+    <div class="badge-row">
+      <span class="badge">HYROX</span>
+      <span class="badge">CROSSFIT</span>
+      <span class="badge">ELDOA</span>
+    </div>
+  </div>
+
+  <!-- 링크 버튼 -->
+  <div class="links">
+
+    <a href="https://blog.naver.com/strength_nari" target="_blank" class="link-btn btn-blog">
+      <div class="btn-icon">📝</div>
+      <div class="btn-text">
+        <div class="btn-title">블로그</div>
+        <div class="btn-sub">ELDOA · 하이록스 · 운동 정보</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+    <a href="https://www.youtube.com/@runrun_nari" target="_blank" class="link-btn btn-youtube">
+      <div class="btn-icon">▶️</div>
+      <div class="btn-text">
+        <div class="btn-title">유튜브</div>
+        <div class="btn-sub">운동 영상 · 대회 후기 · 루틴</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+    <a href="https://www.instagram.com/runrun_nari?igsh=bnhhbWExaTR2bzBh&utm_source=qr" target="_blank" class="link-btn btn-insta">
+      <div class="btn-icon">📸</div>
+      <div class="btn-text">
+        <div class="btn-title">인스타그램</div>
+        <div class="btn-sub">@runrun_nari · 일상 · 코칭 정보</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-text">DM FOR COACHING</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">
+      📍 남양주 오프라인 · 전국 온라인 코칭<br>
+      <span>코칭 문의는 인스타 DM으로 주세요</span>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
